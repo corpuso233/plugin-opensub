@@ -1,4 +1,4 @@
-import { rpc } from "./index";
+import { rpc } from "./index.js";
 
 const { console, subtitle, sidebar } = iina;
 

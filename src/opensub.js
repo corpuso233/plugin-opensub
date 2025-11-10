@@ -4,7 +4,7 @@
 
 import axios from "axios";
 import * as METHODS from "./methods.json";
-import { rpcClient } from "./message";
+import { rpcClient } from "./message.js";
 
 const API_KEY = "02WzVTIcNbbJ0IOQH3vZIATriQj9slZx";
 
@@ -167,8 +167,9 @@ export class Client {
   }
 
   async login(username, password) {
+    let res;
     try {
-      const res = await this.#req(() =>
+      res = await this.#req(() =>
         this.api.user.login({ username, password }),
       );
     } catch (error) {
@@ -177,6 +178,9 @@ export class Client {
         await new Promise((resolve) => setTimeout(resolve, 1000));
         return this.login(username, password);
       }
+      // Re-throw other errors so the caller can handle them and to avoid
+      // continuing with an undefined `res` variable.
+      throw error;
     }
     console.log(res);
     // Save JWT globally. Don't care whether success or not, code in the plugin instance will handle it.

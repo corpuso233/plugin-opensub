@@ -1,5 +1,5 @@
-import { rpcClient } from "./message";
-import { register } from "./sub-provider";
+import { rpcClient } from "./message.js";
+import { register } from "./sub-provider.js";
 
 const {
   core,
